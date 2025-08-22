@@ -1,23 +1,41 @@
-import logo from './logo.svg';
-import './App.css';
+// src/App.js
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import Navbar from './components/Navbar';
+import Hero from './components/Hero';
+import About from './components/About';
+import Skills from './components/Skills';
+import Projects from './components/Projects';
+import Contact from './components/Contact';
+import ThemeToggle from './components/ThemeToggle';
+import './styles/App.css';
 
 function App() {
+  const [darkMode, setDarkMode] = useState(false);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className={`App ${darkMode ? 'dark' : 'light'}`}>
+      <ThemeToggle darkMode={darkMode} setDarkMode={setDarkMode} />
+      <Navbar />
+      
+      <AnimatePresence>
+        <main>
+          <Hero />
+          <About />
+          <Skills />
+          <Projects />
+          <Contact />
+        </main>
+      </AnimatePresence>
+      
+      <motion.footer
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.5 }}
+        className="footer"
+      >
+        <p>© {new Date().getFullYear()} My Portfolio. All rights reserved.</p>
+      </motion.footer>
     </div>
   );
 }
